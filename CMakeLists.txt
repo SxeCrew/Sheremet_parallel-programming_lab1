@@ -6,15 +6,18 @@ project(
     LANGUAGES CXX
 )
 
-include_directories(
-    ${PROJECT_SOURCE_DIR}/include
-)
+find_package(Threads REQUIRED)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_COMPILER_WARNING_AS_ERROR ON)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
-    src/Hello.cpp
+    src/MonteCarlo.cpp
 )
+
+target_include_directories(${PROJECT_NAME} PRIVATE include)
+target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
